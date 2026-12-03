@@ -20,7 +20,7 @@ export default function Contact() {
       className="scroll-mt-24 border-t border-white/10 px-6 py-24 sm:px-8"
     >
       <Reveal className="mx-auto flex max-w-5xl flex-col gap-8">
-        <p className="font-mono text-sm text-accent">04 — Contact</p>
+        <p className="font-mono text-sm text-accent">05 — Contact</p>
         <h2 className="max-w-lg text-2xl font-semibold tracking-tight sm:text-3xl">
           Let&apos;s work <span className="text-accent">together</span>
         </h2>

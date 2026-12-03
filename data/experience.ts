@@ -3,6 +3,7 @@ export interface ExperienceImage {
   alt: string;
   width: number;
   height: number;
+  portrait?: boolean;
 }
 
 export interface ExperienceItem {
@@ -14,6 +15,22 @@ export interface ExperienceItem {
 }
 
 export const experience: ExperienceItem[] = [
+  {
+    role: "Academy Intern",
+    company: "Apple Developer Academy @BINUS",
+    period: "Mar 2026 — Present",
+    description:
+      "Built native iOS and macOS apps in Swift and SwiftUI with teammates from different backgrounds. Researched real users and used their feedback to shape product priorities. On one project, served as Tech Lead and coordinated the team's GitHub workflow, branching, code reviews, and documentation.",
+    images: [
+      {
+        src: "/experience/apple-developer-academy.jpg",
+        alt: "Belmiro at Apple Developer Academy @BINUS",
+        width: 1350,
+        height: 2400,
+        portrait: true,
+      },
+    ],
+  },
   {
     role: "Academic Event Activist",
     company: "HIMTI",

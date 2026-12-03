@@ -5,89 +5,73 @@ export interface ProjectLink {
 
 export interface Project {
   title: string;
+  category: string;
   description: string;
   tags: string[];
   image: string;
-  imageFit?: "cover" | "contain"; // "contain" for square logos that would crop badly in a 16:9 card
-  links?: ProjectLink[]; // omit until you have real links — the card shows "Add a project link" instead
+  imageAlt: string;
+  imageFit?: "cover" | "contain";
+  links?: ProjectLink[];
 }
 
 export const projects: Project[] = [
   {
-    title: "Nanti — Smart Calendar Alarms",
+    title: "Nanti Scheduler — Smart Calendar Alarms",
+    category: "iOS · Everyday utility",
     description:
-      "A smart iOS alarm app that schedules alarms automatically from your calendar events, working out preparation and travel time on its own. It ships with a custom rules system that matches on calendar, title, or location, plus quiet hours and per-event manual overrides. Everything stays on-device with no backend, built on a protocol-oriented architecture backed by a solid unit test suite.",
+      "Turns calendar events into alarms by accounting for preparation and travel time. Custom rules, quiet hours, and manual overrides run entirely on-device, backed by unit tests.",
     tags: ["Swift", "SwiftUI"],
-    image: "/projects/nanti.png",
+    image: "/projects/nanti-showcase-16x9.webp",
+    imageAlt: "Nanti app showcase with iPhone screens for events, calendar-aware alarms, and timing settings",
+    imageFit: "contain",
+    links: [
+      { label: "View on the App Store", href: "https://apps.apple.com/id/app/nanti-scheduler/id6803595827" },
+    ],
+  },
+  {
+    title: "Hora — Spatial Audio for Expos",
+    category: "Apple platforms · Live audio",
+    description:
+      "A local Wi-Fi audio system for noisy expos. Presenters stream their voices to visitors, who can see nearby speakers by direction and distance and focus on one. iPad and Mac apps support venue mapping and the audio relay.",
+    tags: ["Swift", "SwiftUI", "AVFoundation"],
+    image: "/projects/hora-showcase-16x9.webp",
+    imageAlt: "Hora exhibition audio showcase with spatial listening app, AirPods, and key features",
     imageFit: "contain",
   },
   {
-    title: "Belmiro — Desktop Pet",
-    description:
-      "A macOS desktop companion built to chase away boredom and loneliness with mischievous, absurd, playful behavior. He strolls around, sings, grows a beard, chases beer, doubles as a timer, responds to commands, poops when ignored, and clones himself if left unchecked.",
-    tags: ["Swift", "SwiftUI"],
-    image: "/projects/belmiro-pet.jpg",
-  },
-  {
     title: "RallySnap — Tennis Highlight Capture",
+    category: "iOS · On-device ML",
     description:
-      "An iOS app that clips tennis gameplay automatically, using on-device machine learning to recognise strokes like serves, backhands, and forehands so players can capture their highlights without editing.",
+      "Captures tennis highlights automatically with on-device recognition of serves, forehands, and backhands, helping players save the moments that matter without manual editing.",
     tags: ["Swift", "SwiftUI", "Create ML"],
     image: "/projects/rallysnap.jpg",
-  },
-  {
-    title: "YAQEEN — Halal Food Navigation",
-    description:
-      "A navigation app helping Indonesian Muslims confidently find halal restaurants nearby and understand unfamiliar menus before they order.",
-    tags: ["Swift", "SwiftUI", "Python"],
-    image: "/projects/yaqeen.jpg",
+    imageAlt: "RallySnap iPhone screens showing tennis clip capture and highlights",
   },
   {
     title: "GOWES — Low-Pollution Route Finder",
+    category: "iOS · Route planning",
     description:
-      "A cycling companion that ranks routes by NO₂ exposure so riders can pick the cleanest way to their destination. Currently covers Salt Lake City, Utah.",
+      "Ranks cycling routes by NO₂ exposure, giving riders a way to compare cleaner paths to their destination. The current coverage area is Salt Lake City, Utah.",
     tags: ["Swift", "SwiftUI", "Python"],
     image: "/projects/gowes.jpg",
+    imageAlt: "GOWES iPhone screens showing cycling route recommendations and maps",
   },
   {
-    title: "VKellog — Cereal Product Website",
+    title: "YAQEEN — Halal Food Navigation",
+    category: "iOS · Food discovery",
     description:
-      "A multi-page website for a fictional cereal brand, covering the homepage, product catalog, recipe pages, and brand story, designed and built solo from layout to code.",
-    tags: ["HTML", "CSS", "JavaScript", "Figma"],
-    image: "/projects/vkellog.png",
-    links: [
-      { label: "GitHub", href: "https://github.com/BelmiHacker/Vkellog-Website" },
-      {
-        label: "Figma",
-        href: "https://www.figma.com/design/npUqGpwcS8GzGiClYdd0P5/HCI-LAB-VKELOGG---Belmiro-Kayru-Wibisono-Bahwono---2702268933?node-id=0-1&t=4x4puJ1grwxA9blN-1",
-      },
-    ],
+      "Helps Indonesian Muslims find nearby halal restaurants and understand unfamiliar menus before they order.",
+    tags: ["Swift", "SwiftUI", "Python"],
+    image: "/projects/yaqeen.jpg",
+    imageAlt: "YAQEEN iPhone screens showing restaurant details and menu analysis",
   },
   {
-    title: "Bonera — Indonesian Culinary Exploration",
+    title: "Belmiro — Desktop Pet",
+    category: "macOS · Interactive companion",
     description:
-      "A Figma prototype helping people explore traditional Indonesian foods by region, with island-based navigation and localized recipe pages.",
-    tags: ["Figma"],
-    image: "/projects/bonera.png",
-    links: [
-      {
-        label: "Figma",
-        href: "https://www.figma.com/design/sFssaO6TXaCnnW4zw3TLUI/HCI-Makanan-Nusantara?node-id=0-1&t=1RXmDprEIBfqRuQo-1",
-      },
-    ],
-  },
-  {
-    title: "AFIF — Assistant for Interactive Friendship",
-    description:
-      "An empathetic AI chatbot offering companionship through real-time text and voice conversation, built with a custom Tkinter UI and the Gemini API.",
-    tags: ["Python", "Tkinter", "Gemini API"],
-    image: "/projects/afif.png",
-  },
-  {
-    title: "Video Call Study",
-    description:
-      "An online tutoring platform connecting students and tutors through live video sessions, with scheduling, secure payments, and real-time messaging.",
-    tags: ["React", "Node.js", "PostgreSQL", "WebSocket"],
-    image: "/projects/video-call-study.png",
+      "A playful macOS companion that wanders the desktop, reacts to commands, and doubles as a timer. Its unexpected behaviors give the project a personality of its own.",
+    tags: ["Swift", "SwiftUI"],
+    image: "/projects/belmiro-pet.jpg",
+    imageAlt: "Belmiro desktop pet interactions shown across macOS screenshots",
   },
 ];

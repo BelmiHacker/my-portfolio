@@ -2,23 +2,29 @@ import Image from "next/image";
 import type { Project } from "@/data/projects";
 import { ArrowUpRightIcon } from "@/components/icons";
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project, featured = false, index }: { project: Project; featured?: boolean; index: number }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 transition-colors hover:border-accent">
-      <div className="relative aspect-video overflow-hidden bg-white/[.03]">
+    <article className={`group flex h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[.025] transition-colors hover:border-accent/60 ${featured ? "flex-col sm:flex-row" : "flex-col"}`}>
+      <div className={`relative overflow-hidden ${featured ? "aspect-video bg-[#17140a] sm:aspect-auto sm:min-h-[22rem] sm:w-1/2" : "aspect-video bg-white/[.03]"}`}>
         <Image
           src={project.image}
-          alt={`${project.title} preview`}
+          alt={project.imageAlt}
           fill
           sizes="(min-width: 640px) 50vw, 100vw"
-          className={`transition-transform duration-300 group-hover:scale-[1.03] ${
-            project.imageFit === "contain" ? "object-contain p-6" : "object-cover"
+          className={`transition-transform duration-500 group-hover:scale-[1.03] ${
+            project.imageFit === "contain"
+              ? "object-contain"
+              : "object-cover"
           }`}
         />
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-6">
-        <h3 className="text-lg font-semibold tracking-tight">{project.title}</h3>
+      <div className={`flex flex-1 flex-col p-6 ${featured ? "justify-center gap-5 sm:p-10" : "gap-4"}`}>
+        <div className="flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.16em] text-accent">
+          <span>{project.category}</span>
+          <span className="text-foreground/40">{String(index).padStart(2, "0")}</span>
+        </div>
+        <h3 className={`font-semibold tracking-tight ${featured ? "text-2xl sm:text-3xl" : "text-xl"}`}>{project.title}</h3>
         <p className="flex-1 text-sm leading-relaxed text-foreground/70">{project.description}</p>
 
         <ul className="flex flex-wrap gap-2">
@@ -32,7 +38,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           ))}
         </ul>
 
-        {project.links && project.links.length > 0 ? (
+        {project.links && project.links.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-4">
             {project.links.map((link) => (
               <a
@@ -47,8 +53,6 @@ export default function ProjectCard({ project }: { project: Project }) {
               </a>
             ))}
           </div>
-        ) : (
-          <span className="mt-2 text-sm text-foreground/40">Source not publicly available</span>
         )}
       </div>
     </article>

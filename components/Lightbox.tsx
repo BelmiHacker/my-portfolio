@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { useRef } from "react";
 import Image from "next/image";
 import { CloseIcon } from "@/components/icons";
 
@@ -18,63 +17,51 @@ export default function Lightbox({
   height: number;
   className?: string;
 }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen]);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const thumbnailRef = useRef<HTMLButtonElement>(null);
 
   return (
     <>
       <button
+        ref={thumbnailRef}
         type="button"
-        onClick={() => setIsOpen(true)}
+        onClick={() => dialogRef.current?.showModal()}
         aria-label={`View larger image: ${alt}`}
         className={`relative overflow-hidden rounded-lg border border-white/10 transition-opacity hover:opacity-80 ${className ?? ""}`}
       >
         <Image src={src} alt={alt} fill sizes="192px" className="object-cover" />
       </button>
 
-      {mounted &&
-        isOpen &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            onClick={() => setIsOpen(false)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-6 backdrop-blur-xl"
+      <dialog
+        ref={dialogRef}
+        aria-label={`Larger image: ${alt}`}
+        onClose={() => thumbnailRef.current?.focus()}
+        className="fixed inset-0 h-dvh w-dvw max-h-none max-w-none bg-black/70 p-6 text-foreground backdrop:bg-black/70 backdrop:backdrop-blur-xl"
+      >
+        <div
+          onClick={(event) => {
+            if (event.target === event.currentTarget) dialogRef.current?.close();
+          }}
+          className="flex h-full items-center justify-center"
+        >
+          <button
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+            aria-label="Close"
+            className="absolute right-6 top-6 rounded-full p-2 text-foreground transition-colors hover:bg-white/10"
           >
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              aria-label="Close"
-              className="absolute right-6 top-6 rounded-full p-2 text-foreground/70 transition-colors hover:bg-white/10 hover:text-foreground"
-            >
-              <CloseIcon className="h-6 w-6" />
-            </button>
+            <CloseIcon className="h-6 w-6" />
+          </button>
 
-            <Image
-              src={src}
-              alt={alt}
-              width={width}
-              height={height}
-              onClick={(event) => event.stopPropagation()}
-              className="h-auto max-h-[85vh] w-auto max-w-[90vw] rounded-lg object-contain"
-            />
-          </div>,
-          document.body,
-        )}
+          <Image
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            className="h-auto max-h-[85vh] w-auto max-w-[90vw] rounded-lg object-contain"
+          />
+        </div>
+      </dialog>
     </>
   );
 }

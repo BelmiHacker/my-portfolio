@@ -1,11 +1,10 @@
 export const siteConfig = {
   name: "Belmiro Kayru",
-  fullName: "Belmiro Kayru Wibisono Bahwono",
-  role: "Computer Science Student & Developer",
+  role: "Software Engineer",
   university: "BINUS University",
   currentProgram: "Apple Developer Academy",
   tagline:
-    "Computer Science student who enjoys solving problems through code, picking up new tools along the way, and building things that combine thoughtful design with working software.",
+    "I build useful software with thoughtful interfaces, reliable behavior, and attention to the people using it.",
   email: "belmiro.wibi@gmail.com",
   phone: "+62 821-1331-2211",
   avatar: "/profile.png",
@@ -15,7 +14,8 @@ export const siteConfig = {
 
 export const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
+  { label: "Projects", href: "#work" },
+  { label: "Achievements", href: "#achievements" },
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
@@ -23,13 +23,17 @@ export const navLinks = [
 export const skills = [
   "Swift",
   "SwiftUI",
+  "Kotlin",
+  "Jetpack Compose",
+  "Create ML",
+  "MediaPipe",
+  "Python",
+  "React",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase",
+  "Figma",
   "HTML",
   "CSS",
   "JavaScript",
-  "React",
-  "Node.js",
-  "Python",
-  "PostgreSQL",
-  "Figma",
-  "UI/UX Design",
 ];

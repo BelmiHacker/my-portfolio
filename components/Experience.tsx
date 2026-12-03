@@ -10,7 +10,7 @@ export default function Experience() {
     >
       <div className="mx-auto flex max-w-5xl flex-col gap-12">
         <Reveal>
-          <p className="font-mono text-sm text-accent">03 — Experience</p>
+          <p className="font-mono text-sm text-accent">04 — Experience</p>
         </Reveal>
 
         <ol className="flex flex-col">
@@ -38,7 +38,7 @@ export default function Experience() {
                           alt={image.alt}
                           width={image.width}
                           height={image.height}
-                          className="h-28 w-40 sm:h-32 sm:w-48"
+                          className={image.portrait ? "h-44 w-28 sm:h-52 sm:w-36" : "h-28 w-40 sm:h-32 sm:w-48"}
                         />
                       ))}
                     </div>

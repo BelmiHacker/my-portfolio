@@ -10,8 +10,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 sm:px-8">
-        <a href="#home" className="font-mono text-sm font-semibold tracking-tight text-accent">
-          {siteConfig.fullName}
+        <a href="#home" aria-label={`${siteConfig.name}, back to top`} className="font-mono text-sm font-semibold tracking-tight text-accent">
+          {siteConfig.name}
         </a>
 
         <nav className="hidden items-center gap-8 text-sm sm:flex">

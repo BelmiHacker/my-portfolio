@@ -10,22 +10,19 @@ export default function About() {
       <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-[1.2fr_1fr]">
         <Reveal className="flex flex-col gap-4">
           <p className="font-mono text-sm text-accent">01 — About</p>
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            A little about me
-          </h2>
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Engineering with curiosity and care.</h2>
           <p className="max-w-lg leading-relaxed text-foreground/70">
-            I&apos;m an undergraduate Computer Science student at {siteConfig.university},
-            currently also part of the {siteConfig.currentProgram} program. I have a strong
-            passion for exploring how technology can bring ideas to life, enjoy solving problems
-            through code, and continuously seek out new languages and tools to learn. I also love
-            working within a team, where collaboration and shared ideas bring out the best in
-            everyone, whether that&apos;s building interfaces, integrating AI, or experimenting
-            with something new.
+            I study Computer Science at {siteConfig.university} and have been part of the {siteConfig.currentProgram}.
+            I enjoy building user-facing software that combines thoughtful interfaces with solid engineering,
+            from on-device machine learning to tools that make daily routines easier.
+          </p>
+          <p className="max-w-lg leading-relaxed text-foreground/70">
+            I work best where product thinking, problem solving, and collaboration meet.
           </p>
         </Reveal>
 
         <Reveal delay={150} className="flex flex-col gap-4">
-          <p className="font-mono text-sm text-accent">Skills &amp; tools</p>
+          <p className="font-mono text-sm text-accent">Tools I build with</p>
           <ul className="flex flex-wrap gap-2">
             {skills.map((skill) => (
               <li
