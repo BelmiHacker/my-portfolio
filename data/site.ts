@@ -8,6 +8,7 @@ export const siteConfig = {
   email: "belmiro.wibi@gmail.com",
   phone: "+62 821-1331-2211",
   avatar: "/profile.png",
+  cv: "/Belmiro-Kayru-CV.pdf",
   github: "https://github.com/BelmiHacker",
   linkedin: "https://linkedin.com/in/belmiro-kayru-wibisono-bahwono",
 };

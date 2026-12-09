@@ -14,7 +14,7 @@ export default function Navbar() {
           {siteConfig.name}
         </a>
 
-        <nav className="hidden items-center gap-8 text-sm sm:flex">
+        <nav className="hidden items-center gap-4 text-sm sm:flex lg:gap-8">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -24,6 +24,15 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <a
+            href={siteConfig.cv}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View CV (PDF, opens in a new tab)"
+            className="rounded-md border border-accent/50 px-3 py-1.5 text-accent transition-colors hover:bg-accent/10"
+          >
+            CV
+          </a>
         </nav>
 
         <button
@@ -49,6 +58,16 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <a
+            href={siteConfig.cv}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsOpen(false)}
+            aria-label="View CV (PDF, opens in a new tab)"
+            className="rounded-md px-2 py-2 text-sm text-accent hover:bg-white/5"
+          >
+            CV
+          </a>
         </nav>
       )}
     </header>
